@@ -53,8 +53,13 @@ MenuFunctions::MenuFunctions()
       }
     #elif defined(CYD_24CAP) || defined(CYD_22CAP)
     uint8_t MenuFunctions::updateTouch(uint16_t *x, uint16_t *y, uint16_t threshold) {
-      if (!display_obj.headless_mode)
-        return display_obj.tft.getTouchBBC(x, y, threshold);
+      if (!display_obj.headless_mode) {
+    if (display_obj.tft.getTouch(x, y, threshold)) {
+        *y = (*y + 10 < HEIGHT_1) ? *y + 10 : HEIGHT_1 - 1;
+        return 1;
+    }
+    return 0;
+}
       else
         return !display_obj.headless_mode;
     }
@@ -129,6 +134,9 @@ MenuFunctions::MenuFunctions()
       touched = display_obj.tft.getTouchBBC(&touchX, &touchY, 600);
   #else
       touched = display_obj.tft.getTouch(&touchX, &touchY, 600);
+if (touched) {
+    touchY = (touchY + 10 < HEIGHT_1) ? touchY + 10 : HEIGHT_1 - 1;
+}
   #endif
 
   // Handle touch state and coordinates
