@@ -130,10 +130,10 @@
     #define USE_SD
     #define HAS_GPS
     //#define CYD_22CAP
-    //#define CYD_24
+    #define CYD_24
     //#define CYD_24G
     //#define CYD_24CAP
-    #define CYD_28
+    //#define CYD_28
     //#define CYD_32
     //#define CYD_32CAP
     //#define CYD_35
